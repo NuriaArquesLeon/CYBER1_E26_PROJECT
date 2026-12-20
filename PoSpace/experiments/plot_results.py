@@ -1,10 +1,7 @@
 """Draw the result plots from the sweep CSVs in this folder.
 
-    python -m experiments.plot_results               # N = 2^16, writes three PNG files
-    python -m experiments.plot_results --n-bits 14
-
-Reads the CSVs from Project/Diagramms/PoSpace/csv/ (where sweep.py and pick_params.py
-write them) and saves the PNGs in the same folder.
+    python plot_results.py                 # N = 2^16, writes three PNG files
+    python plot_results.py --n-bits 14
 
 Plots:
   1. answers_vs_storage.png  How many challenges each cheat answers for the storage it keeps.
@@ -198,7 +195,7 @@ def plot_batch_acceptance(data, n_bits, required, path):
         axis.bar(xs, ys, width, color=COLORS[p], label=NAMES[p])
         for x, v in zip(xs, values[p]):
             if v is None:
-                text = "n/a"
+                text = "not run"
             elif v == "more":
                 text = "stores more than honest"
             elif v < 0.005:
@@ -218,8 +215,7 @@ def plot_batch_acceptance(data, n_bits, required, path):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--n-bits", type=int, default=16, choices=(12, 14, 16))
-    parser.add_argument("--folder", type=Path,
-                        default=Path(__file__).resolve().parents[2] / "Diagramms" / "PoSpace" / "csv")
+    parser.add_argument("--folder", type=Path, default=Path("."))
     args = parser.parse_args()
     data = load(args.folder, args.n_bits)
     # Required correct answers per stage, from chosen_params.csv.

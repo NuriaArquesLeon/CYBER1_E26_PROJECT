@@ -1,0 +1,10 @@
+stage,n_bits,k,deadline_ms,required_correct,honest_pass,strongest_attack_pass,strongest_attack
+2,12,100,5.0,100,1.0,0.0,no attack passed
+2,14,100,5.0,100,1.0,0.0,no attack passed
+2,16,100,5.0,100,1.0,0.0,no attack passed
+3,12,500,25.0,270,1.0,0.0,no attack passed
+3,14,500,25.0,260,1.0,0.03333333333333333,partial p=0.75
+3,16,500,25.0,290,0.9833333333333333,0.0,no attack passed
+4,12,500,25.0,280,1.0,0.0,no attack passed
+4,14,500,25.0,270,1.0,0.0,no attack passed
+4,16,500,25.0,270,1.0,0.0,no attack passed
