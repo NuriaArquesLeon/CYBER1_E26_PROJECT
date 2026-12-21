@@ -171,7 +171,8 @@ def plot_batch_acceptance(data, n_bits, required, path):
     values = {p: [] for p in provers}
     for stage in stages:
         if stage == 1:
-            scheme, k = "simple", 1
+            # Stage 1: every recorded challenge counts as a single untimed challenge.
+            scheme, k = "simple", 100
         else:
             scheme, k = STAGES[stage]
         best = {p: None for p in provers}
@@ -179,6 +180,9 @@ def plot_batch_acceptance(data, n_bits, required, path):
         if scheme in data:
             for (prover, *_), entry in settings(data[scheme], k, evaluation_only=stage != 1).items():
                 if prover not in best:
+                    continue
+                # Hellman is introduced in Stage 2, and Stage 1 uses no hash limit.
+                if stage == 1 and (prover == "hellman" or (prover == "timestorage" and _[2])):
                     continue
                 if prover != "honest" and entry["storage"] >= 1:
                     excluded.add(prover)

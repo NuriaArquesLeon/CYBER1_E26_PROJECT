@@ -1,0 +1,34 @@
+stage,n_bits,attack,pass_rate,best_setting,storage_vs_honest,best_answer_rate,answer_rate_setting,answer_rate_storage
+2,12,hellman,1.0,hellman L=2,0.712,1.0,hellman L=2,0.712
+2,12,partial,0.0,none passed,0.25,0.744,partial p=0.75,0.75
+2,12,timestorage,0.0,none passed,0.25,1.0,timestorage p=0.25 budget=none,0.25
+2,14,hellman,1.0,hellman L=2,0.712,1.0,hellman L=2,0.712
+2,14,partial,0.0,none passed,0.25,0.757,partial p=0.75,0.75
+2,14,timestorage,0.0,none passed,0.25,1.0,timestorage p=0.25 budget=none,0.25
+2,16,hellman,1.0,hellman L=2,0.71,1.0,hellman L=2,0.71
+2,16,partial,0.0,none passed,0.25,0.7478,partial p=0.75,0.75
+2,16,timestorage,0.0,none passed,0.25,1.0,timestorage p=0.25 budget=none,0.25
+3,12,hellman,1.0,hellman L=2,1.587,,-,
+3,12,nestedhellman,0.0,none passed,0.685,0.4712,nestedhellman L=2,0.685
+3,12,partial,0.0,none passed,0.25,0.4718,partial p=0.75,0.75
+3,12,timestorage,0.0,none passed,0.25,0.472,timestorage p=0.75 budget=128,0.75
+3,14,hellman,1.0,hellman L=2,1.519,,-,
+3,14,nestedhellman,0.0,none passed,0.674,0.4701,nestedhellman L=2,0.674
+3,14,partial,0.03333333333333333,partial p=0.75,0.75,0.4809,partial p=0.75,0.75
+3,14,timestorage,0.0,none passed,0.25,0.4809,timestorage p=0.75 budget=128,0.75
+3,16,hellman,0.9833333333333333,hellman L=2,1.564,,-,
+3,16,nestedhellman,0.0,none passed,0.673,0.4681,nestedhellman L=2,0.673
+3,16,partial,0.0,none passed,0.25,0.4733,partial p=0.75,0.75
+3,16,timestorage,0.0,none passed,0.25,0.4733,timestorage p=0.75 budget=128,0.75
+4,12,hellman,1.0,hellman L=2,1.545,,-,
+4,12,nestedhellman,0.0,none passed,0.562,0.1975,nestedhellman L=2,0.562
+4,12,partial,0.0,none passed,0.25,0.4748,partial p=0.75,0.75
+4,12,timestorage,0.0,none passed,0.25,0.4748,timestorage p=0.75 budget=128,0.75
+4,14,hellman,1.0,hellman L=2,1.58,,-,
+4,14,nestedhellman,0.0,none passed,0.557,0.1929,nestedhellman L=2,0.557
+4,14,partial,0.0,none passed,0.25,0.4776,partial p=0.75,0.75
+4,14,timestorage,0.0,none passed,0.25,0.4776,timestorage p=0.75 budget=128,0.75
+4,16,hellman,1.0,hellman L=2,1.578,,-,
+4,16,nestedhellman,0.0,none passed,0.547,0.1912,nestedhellman L=2,0.547
+4,16,partial,0.0,none passed,0.25,0.4706,partial p=0.75,0.75
+4,16,timestorage,0.0,none passed,0.25,0.4706,timestorage p=0.75 budget=128,0.75
