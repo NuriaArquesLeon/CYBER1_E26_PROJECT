@@ -1,7 +1,10 @@
 """Draw the result plots from the sweep CSVs in this folder.
 
-    python plot_results.py                 # N = 2^16, writes three PNG files
-    python plot_results.py --n-bits 14
+    python -m experiments.plot_results               # N = 2^16, writes three PNG files
+    python -m experiments.plot_results --n-bits 14
+
+Reads the CSVs from Project/Diagramms/PoSpace/csv/ (where sweep.py and pick_params.py
+write them) and saves the PNGs in the same folder.
 
 Plots:
   1. answers_vs_storage.png  How many challenges each cheat answers for the storage it keeps.
@@ -168,7 +171,8 @@ def plot_batch_acceptance(data, n_bits, required, path):
     values = {p: [] for p in provers}
     for stage in stages:
         if stage == 1:
-            scheme, k = "simple", 1
+            # Stage 1: every recorded challenge counts as a single untimed challenge.
+            scheme, k = "simple", 100
         else:
             scheme, k = STAGES[stage]
         best = {p: None for p in provers}
@@ -176,6 +180,9 @@ def plot_batch_acceptance(data, n_bits, required, path):
         if scheme in data:
             for (prover, *_), entry in settings(data[scheme], k, evaluation_only=stage != 1).items():
                 if prover not in best:
+                    continue
+                # Hellman is introduced in Stage 2, and Stage 1 uses no hash limit.
+                if stage == 1 and (prover == "hellman" or (prover == "timestorage" and _[2])):
                     continue
                 if prover != "honest" and entry["storage"] >= 1:
                     excluded.add(prover)
@@ -195,7 +202,7 @@ def plot_batch_acceptance(data, n_bits, required, path):
         axis.bar(xs, ys, width, color=COLORS[p], label=NAMES[p])
         for x, v in zip(xs, values[p]):
             if v is None:
-                text = "not run"
+                text = "n/a"
             elif v == "more":
                 text = "stores more than honest"
             elif v < 0.005:
@@ -215,7 +222,8 @@ def plot_batch_acceptance(data, n_bits, required, path):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--n-bits", type=int, default=16, choices=(12, 14, 16))
-    parser.add_argument("--folder", type=Path, default=Path("."))
+    parser.add_argument("--folder", type=Path,
+                        default=Path(__file__).resolve().parents[2] / "Diagramms" / "PoSpace" / "csv")
     args = parser.parse_args()
     data = load(args.folder, args.n_bits)
     # Required correct answers per stage, from chosen_params.csv.
